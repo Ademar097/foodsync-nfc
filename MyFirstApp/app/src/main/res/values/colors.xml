@@ -1,0 +1,50 @@
+<resources>
+    <!-- ── FOODSYNC Modern Hospitality Material 3 色彩系統 ───────────────────── -->
+    <color name="md_theme_primary">#4F46E5</color>
+    <color name="md_theme_on_primary">#FFFFFF</color>
+    <color name="md_theme_primary_container">#EEF2FF</color>
+    <color name="md_theme_on_primary_container">#312E81</color>
+
+    <color name="md_theme_secondary">#059669</color>
+    <color name="md_theme_on_secondary">#FFFFFF</color>
+    <color name="md_theme_secondary_container">#ECFDF5</color>
+    <color name="md_theme_on_secondary_container">#065F46</color>
+
+    <color name="md_theme_tertiary">#D97706</color>
+    <color name="md_theme_on_tertiary">#FFFFFF</color>
+    <color name="md_theme_tertiary_container">#FFFBEB</color>
+
+    <color name="md_theme_error">#E11D48</color>
+    <color name="md_theme_on_error">#FFFFFF</color>
+    <color name="md_theme_error_container">#FFF1F2</color>
+
+    <!-- 畫布與卡片層次（清新高對比柔霧白） -->
+    <color name="md_theme_background">#F1F5F9</color>
+    <color name="md_theme_on_background">#0F172A</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_on_surface">#0F172A</color>
+    <color name="md_theme_surface_variant">#F8FAFC</color>
+    <color name="md_theme_on_surface_variant">#475569</color>
+    <color name="md_theme_outline">#CBD5E1</color>
+    <color name="md_theme_outline_subtle">#E2E8F0</color>
+
+    <!-- 語意色彩 -->
+    <color name="brand_indigo">#4F46E5</color>
+    <color name="brand_indigo_dark">#312E81</color>
+    <color name="brand_violet">#7C3AED</color>
+    <color name="brand_emerald">#059669</color>
+    <color name="brand_emerald_dark">#064E3B</color>
+    <color name="brand_amber">#D97706</color>
+    <color name="brand_amber_dark">#78350F</color>
+    <color name="brand_rose">#E11D48</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+
+    <!-- 舊名稱相容 -->
+    <color name="color_fresh_bg">#059669</color>
+    <color name="color_fresh_text">#FFFFFF</color>
+    <color name="color_expired_bg">#E11D48</color>
+    <color name="color_nfc_waiting">#475569</color>
+    <color name="color_nfc_detected">#059669</color>
+</resources>

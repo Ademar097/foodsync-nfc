@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">FOODSYNC</string>
+
+    <!-- 底部 4 大導覽 -->
+    <string name="nav_stocktake">每日盤點</string>
+    <string name="nav_receive">進貨入庫</string>
+    <string name="nav_prep">備料效期</string>
+    <string name="nav_stickers">貼紙中心</string>
+
+    <!-- 簡潔俐落頁面標題（絕不截斷） -->
+    <string name="title_stocktake">每日盤點</string>
+    <string name="title_receive">進貨入庫</string>
+    <string name="title_prep">備料效期</string>
+    <string name="title_stickers">貼紙中心</string>
+
+    <string name="subtitle_stocktake">酒吧量秤扣重 · 庫存即時盤點</string>
+    <string name="subtitle_receive">進貨累加 · 效期建檔與貼紙綁定</string>
+    <string name="subtitle_prep">製作日與到期日效期管理</string>
+    <string name="subtitle_stickers">永久 NFC 寫入與 QR 貼紙預覽</string>
+
+    <string name="nfc_icon_desc">NFC 圖示</string>
+</resources>

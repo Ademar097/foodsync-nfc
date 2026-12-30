@@ -1,0 +1,18 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build, Install & Run on Pixel",
+            "type": "shell",
+            "command": "./gradlew installDebug && adb shell monkey -p com.example.myfirstapp.debug -c android.intent.category.LAUNCHER 1",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}

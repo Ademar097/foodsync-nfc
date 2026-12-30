@@ -1,2 +1,58 @@
-# foodsync-nfc
-FOODSYNC v3.4 — Restaurant &amp; Bar NFC/QR Inventory Management System (React/Vite + Express SSE + Native Android Kotlin)
+# FOODSYNC v3.4 — 餐飲與酒吧智慧庫存管理系統 (NFC / QR + 酒吧量秤扣瓶重 + 備料效期 + 雙向即時同步)
+
+輕量化餐飲／酒吧現場庫存管理系統，由 **Web 管理後台（React 18 + Vite 5 + Tailwind CSS）**、**Node.js Express 後端（46 支 REST / SSE API ＋ 內建 Gzip 靜態託管）** 與 **Android 原生 App（Kotlin + Material 3 + NFC ReaderMode + ZXing QR）** 三端組成。
+
+---
+
+## 核心功能亮點（v3.4）
+
+1. **預製空白 QR / NFC 貼紙池 ＋ 嚴格 1 對 1 單次綁定鎖（免邊用邊印）**
+   - Web 後台「貼紙中心」可事先批次生成並列印通用空白 QR 貼紙（`FS:T001`～），或直接準備全新空白 NFC 貼紙（免事前寫入，以晶片出廠唯一硬體 `UID-...` 辨識）。
+   - 現場撕下貼上瓶身／備料盒後，手機 App 一掃即選綁為**單瓶酒水 (+1 入庫)**、**廚房／吧台備料**或**固定分區**，1 秒即時同步 Web。
+   - **嚴格 1 對 1 單次鎖定 ＋ 2 秒 NFC 防連觸冷卻**：每張貼紙與每個分區／單瓶／備料皆只能綁定一次，杜絕分區與細項混綁；空瓶核銷或備料用完／報廢時自動解綁歸還貼紙池重複使用（歷史紀錄完整保留）。
+2. **分區獨立「細項模式」開關 ＋ 酒吧單瓶量秤自動扣瓶重**
+   - 一般乾貨／包材關閉細項即可快速盤整區總量；**酒吧台 (`c5`)** 開啟細項可逐瓶精確管理。
+   - 品項主檔記住 **空瓶重 (g) / 滿瓶毛重 (g) / 容量 (ml)**，盤點時放上電子秤輸入毛重，系統自動扣除空瓶重換算剩餘 `ml`、百分比、彩色液位條，並自動回算主檔總瓶數。
+   - **總量 ↔ 單瓶自動對帳（方案 A）**：關閉細項模式增減瓶數再重新打開時，系統自動補建或優先核銷未貼標的「未開瓶」，確保總瓶數與細項清單永遠 100% 吻合。
+   - **多品項手風琴收合（樣式 1）**：App 與 Web 同步採「預設收合摘要卡 ＋ 已開瓶置頂 ＋ 未開瓶整組摺疊與一鍵開新瓶 ＋ 全部／僅已開瓶／未貼標篩選」，數十款酒流暢不卡頓。
+3. **進貨入庫與每日盤點雙流程分離**
+   - **進貨人員 (`+N`)**：缺貨品項置頂、支援細項開關填寫到期日，逐瓶建檔後自動進入 `1/N → N/N` 掃碼綁定精靈。
+   - **每日盤點 (`=N`)**：依分區追蹤今日盤點進度，支援一般步進器盤點與細項秤重雙模式。
+4. **廚房／吧台備料效期管理**
+   - 獨立追蹤半成品製作日期、到期日與常用範本一鍵建檔，提供紅／橘／綠效期倒數警示。
+5. **雙向 SSE 即時同步 ＋ 離線佇列自動補傳**
+   - Web 與 Android App 雙端訂閱 `GET /api/events` (SSE)，異動即時更新。
+   - App 內建離線暫存佇列 (Offline Queue)，冷凍庫／地下室無訊號照常作業，連線恢復自動背景補傳。
+
+---
+
+## 貼紙編碼規格（永久有效，換伺服器網址免重貼）
+
+| 編碼前綴 | 範例 | 說明 |
+|---|---|---|
+| `FS:T...` | `FS:T001` ~ `FS:T120` | 預製空白 QR 貼紙池（事前印好，App 一掃即綁、核銷後自動歸還） |
+| `UID-...` | `UID-04A1B2C3...` | 實體 NFC 晶片出廠唯一序號（免寫入直接靠上手機即可單次綁定） |
+| `FS:c...` | `FS:c1`, `FS:c5` | 固定分區／容器代碼 |
+| `FS:u...` | `FS:u1`, `FS:u2` | 單瓶酒水／細項進貨代碼（向下相容） |
+| `FS:p...` | `FS:p1`, `FS:p2` | 廚房／吧台備料代碼（向下相容） |
+| `FS_SERVER:...` | `FS_SERVER:https://...` | Web 後台伺服器配對 QR Code（換網址時 App 掃一次即連線） |
+
+---
+
+## 快速啟動
+
+### 1. 安裝依賴並一鍵啟動（自動打包 Gzip 正式版 + API + 外網穿透備援）
+```bash
+npm install
+./start.sh
+```
+- 本機後台：`http://localhost:3001`（或 `http://localhost:5173`）
+- 外網通道：優先啟動 Cloudflare Quick Tunnel 並實測連通性；若 DNS 異常則自動切換至 Pinggy HTTPS 高速備援通道。
+- 手機免插線下載 APK：`<伺服器網址>/api/app/download-apk`（或直接由本專案 [Releases](https://github.com/Ademar097/foodsync-nfc/releases) 下載 `FOODSYNC-v3.4.apk`）。
+
+### 2. 編譯 Android App（Kotlin / Android SDK 34 / JDK 17）
+```bash
+cd MyFirstApp
+./gradlew assembleDebug
+```
+產出 APK 位於 `MyFirstApp/app/build/outputs/apk/debug/app-debug.apk`。
